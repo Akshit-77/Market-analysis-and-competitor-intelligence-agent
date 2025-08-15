@@ -4,7 +4,7 @@ Welcome to the MarketResearcher Crew project, powered by [crewAI](https://crewai
 
 ## Installation
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+Ensure you have Python == 3.12 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
 
 First, if you haven't already, install uv:
 
@@ -12,7 +12,7 @@ First, if you haven't already, install uv:
 pip install uv
 ```
 
-Next, navigate to your project directory and install the dependencies:
+Next, navigate to your project directory and install the dependencies by creating a virtual environment:
 
 (Optional) Lock the dependencies and install them by using the CLI command:
 ```bash
