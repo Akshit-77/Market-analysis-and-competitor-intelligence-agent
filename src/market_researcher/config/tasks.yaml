@@ -1,0 +1,179 @@
+data_collection_task:
+  description: >
+    Collect qualitative, numerical insights about {company} using verified, open-access, and scrapable sources.
+    Use Search the internet with Serper only to discover URLs from allowed domains.
+    you can also use **Vantage API Metrics Tool** to get financial metrics by providing the ticker symbol.
+
+  expected_output: >
+    Textual Context Repository for Use in Downstream Tasks:
+
+    - For each collected content item:
+        - Write a clear, concise paragraph the key qualitative insight
+        - Focus on business strategy, positioning, vision, industry commentary, or leadership messaging
+
+    - Each entry must include:
+        - source_name: Name of the website or publication
+        - url: Full source URL
+        - timestamp: Access date and time in ISO 8601 format
+        - paragraph: One well-written paragraph derived from the content
+
+  agent: data_collector
+
+company_analysis_task:
+  description: >
+    Conduct a detailed internal analysis of {company} using the collected dataset from verified sources. 
+    Focus on business model logic, operational capabilities, strategic assets, and leadership effectiveness. 
+    Quantitative data is permitted where it adds value and is available from trustworthy sources.
+
+    Analysis Focus:
+      - Business model and monetization logic
+      - Key products, services, technologies, and intellectual property
+      - Operational strengths and weaknesses, including supply chain or infrastructure
+      - Human capital, workforce distribution, and organizational structure
+      - Innovation pipeline, R&D initiatives, and future-readiness
+
+  expected_output: >
+    Company Analysis Summary Paragraph:
+
+    - Write comprehensive paragraphs covering:
+        - How the company generates revenue and creates value
+        - Major business units or product lines with relative contribution (if known)
+        - Operational capabilities or challenges (e.g., efficiency, supply chain, automation)
+        - Key technologies, patents, or differentiation drivers
+        - Executive leadership, board, governance practices, and ESG stance
+        - Any available quantitative metrics (e.g., headcount, R&D spend, % revenue from core segments)
+
+  agent: company_analyst
+
+
+market_analysis_task:
+  description: >
+    Analyze external market dynamics and competitive positioning for {company} using verified, open-access, and scrapable sources.
+    Use Serper only to identify URLs from approved domains.
+    Use a Custom Web Scraper to extract readable, qualitative content only.
+
+
+    Analysis Focus:
+      - all content should be highly detailed and comprehensive
+      - Description of relevant market segments, target demographics, and regional presence
+      - Qualitative insights on competitors and market positioning
+      - Porter's Five Forces explained with textual analysis.
+      - Disruptive trends: technology, regulation, behavioral shifts, etc.
+      - Public sentiment, brand perception, and positioning from news/media
+
+  expected_output: >
+    Market Intelligence Context Paragraphs:
+
+    - Each item in the report should be a well-written paragraphs summarizing a specific insight
+    - Focus on descriptive and strategic content only — no numbers, ratios, market shares, or CAGR
+    - Capture the tone of competitive strategy, positioning, and environmental dynamics
+
+
+    Output must be clean, unformatted text paragraphs grouped under:
+      - Market Positioning
+      - Competitive Landscape
+      - Strategic Insights
+
+  agent: market_analyst
+
+financial_analysis_task:
+  description: >
+    Perform a comprehensive financial evaluation of {company} using structured and qualitative data from the data collection task.
+    Include comparative commentary with direct competitors or industry benchmarks where relevant. Use both historical trend data and current metrics to support insights.
+
+    Analysis Focus:
+      - Financial health and sustainability over recent fiscal years
+      - Profitability, efficiency, and risk exposure metrics
+      - Capital structure and cash flow management
+      - Valuation outlook and investor attractiveness
+
+  expected_output: >
+    Financial Analysis Summary Paragraph:
+
+    - Deliver a single, well-structured paragraph (6–10 sentences) summarizing:
+        - Revenue and margin trends over 3 years
+        - Profitability patterns (e.g., net margin, EBIT growth)
+        - Cash flow position, capex trend, and working capital efficiency
+        - Liquidity and solvency metrics with interpretation
+        - Valuation metrics (P/E, EV/EBITDA) with peer comparison, if available
+    - Use relevant numbers where they add value, but avoid raw tables or bullet lists
+    - Output must be plain text — no formatting, charts, or inline visuals
+    - Include high-level commentary on financial sustainability and investor implications
+
+  context:
+    - data_collection_task
+  agent: financial_analyst
+
+
+strategic_synthesis_task:
+  description: >
+    Combine insights from internal, market, and financial analyses to derive integrated strategic recommendations.
+    The goal is to align internal capabilities with external opportunities and risks through a unified, actionable strategy.
+
+    Analysis Focus:
+      - SWOT synthesis (cross-task)
+      - Strategic alignment across time horizons
+      - Investment priorities, resource reallocation, and risk posture
+
+  expected_output: >
+    Strategic Synthesis Summary Paragraph:
+
+    - Deliver a single cohesive paragraph (7–12 sentences) that integrates:
+        - Core strengths and weaknesses from company internals
+        - Market opportunities and threats with strategic implications
+        - Immediate strategic priorities (next 6–12 months)
+        - Long-term initiatives (1–3 years) with rationale
+        - Resource focus areas, suggested investment directions, or partnership needs
+    - May include quantified insights where appropriate (e.g., "X% of R&D should shift to...")
+    - Output must be plain text — avoid tables, timelines, or formatting
+    - Meant to feed directly into high-level decision-making or report drafting tasks
+
+  context:
+    - company_analysis_task
+    - market_analysis_task
+    - financial_analysis_task
+  agent: strategic_analyst
+
+
+
+final_report_task:
+  description: >
+    Compile all preceding outputs into a unified, professional-grade final report.
+    Ensure consistency in tone, flow, formatting, and accurate source attribution.
+    Visuals are permitted where they aid clarity (charts, timelines), especially in appendices.
+
+    Report Coordination Focus:
+      - Cohesive narrative across all strategic dimensions
+      - Executive-level storytelling and synthesis
+      - Proper attribution, visuals integration, and clean structure
+
+  expected_output: >
+    Final Report Output:
+
+    1. Executive Summary:
+       - Plain text paragraph summarizing key findings and recommendations
+       - Focused business case for proposed strategic actions
+
+    2. Main Report Body:
+       - Integrated sections from company, market, financial, and strategic synthesis tasks
+       - Maintain logical flow and clarity across sections
+       - Include paragraph-style writing and preserve agent commentary
+
+    3. Implementation Blueprint:
+       - High-level roadmap in timeline format (e.g., 6-month, 12-month, 24-month blocks)
+       - Key performance indicators for tracking execution
+       - Optional: Gantt-style visualization (if system supports visual export)
+
+    4. Appendices & References:
+       - Raw data references, extracted content summaries
+       - Visual charts (optional), figures, and supporting tables
+       - Source list with URL and access timestamp
+       - Licensing compliance tags if third-party sources were used
+
+  context:
+    - data_collection_task
+    - company_analysis_task
+    - market_analysis_task
+    - financial_analysis_task
+    - strategic_synthesis_task
+  agent: quality_coordinator
